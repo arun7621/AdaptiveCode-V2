@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-12-08T18:56:07+00:00",
+  "note": "Selected strictly on source training and validation splits; held-out test splits untouched.",
+  "cohorts": {
+    "S19": {
+      "cohort": "S19",
+      "seed": 42,
+      "primary_selection_criterion": "mean validation log_loss across N=1..4 (common_horizon)",
+      "train_students": 289,
+      "val_students": 62,
+      "sealed_test_students_untouched": 62,
+      "train_rows": 11290,
+      "val_rows": 2412,
+      "fitted_bkt_params": {
+        "p_l0": 0.2379406344231507,
+        "p_t": 0.047197494401276484,
+        "p_g": 0.17827160881678952,
+        "p_s": 0.21403341058020853
+      },
+      "parameter_fitting_info": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "fallback_triggered": false,
+        "fallback_reason": null,
+        "train_log_loss_default": 0.6161580024026034,
+        "train_log_loss_fitted": 0.5779830717533477,
+        "selected_params_source": "fitted_on_train",
+        "val_log_loss_default": 0.6060411989774384,
+        "val_log_loss_fitted": 0.5716532704235066
+      },
+      "model_d_selected": {
+        "kappa": 1.0,
+        "val_mean_log_loss": 0.5836949774075662,
+        "val_mean_brier_score": 0.19798058094678977,
+        "val_mean_roc_auc": 0.7576103052622093
+      },
+      "model_e_selected": {
+        "kappa": 2.0,
+        "weight": 0.5,
+        "val_mean_log_loss": 0.5819332238676098,
+        "val_mean_brier_score": 0.19719517104276033,
+        "val_mean_roc_auc": 0.7589982098821062
+      },
+      "model_e_immediate_horizon_best": {
+        "kappa": 1.0,
+        "weight": 0.5,
+        "val_mean_log_loss": 0.5735440870790427,
+        "val_mean_brier_score": 0.19343820742812393,
+        "val_mean_roc_auc": 0.761058327959829
+      }
+    },
+    "F19": {
+      "cohort": "F19",
+      "seed": 42,
+      "primary_selection_criterion": "mean validation log_loss across N=1..4 (common_horizon)",
+      "train_students": 354,
+      "val_students": 76,
+      "sealed_test_students_untouched": 76,
+      "train_rows": 16806,
+      "val_rows": 3614,
+      "fitted_bkt_params": {
+        "p_l0": 0.18626169776085033,
+        "p_t": 0.03955540304104939,
+        "p_g": 0.14963149516120663,
+        "p_s": 0.21982074723957534
+      },
+      "parameter_fitting_info": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "fallback_triggered": false,
+        "fallback_reason": null,
+        "train_log_loss_default": 0.596791249914361,
+        "train_log_loss_fitted": 0.54323271057214,
+        "selected_params_source": "fitted_on_train",
+        "val_log_loss_default": 0.5989341187995458,
+        "val_log_loss_fitted": 0.5471771753864161
+      },
+      "model_d_selected": {
+        "kappa": 1.0,
+        "val_mean_log_loss": 0.5543486769835542,
+        "val_mean_brier_score": 0.18489466384779482,
+        "val_mean_roc_auc": 0.7733888617794741
+      },
+      "model_e_selected": {
+        "kappa": 4.0,
+        "weight": 0.25,
+        "val_mean_log_loss": 0.5524563275227219,
+        "val_mean_brier_score": 0.18403776147293105,
+        "val_mean_roc_auc": 0.7765784633134033
+      },
+      "model_e_immediate_horizon_best": {
+        "kappa": 2.0,
+        "weight": 0.25,
+        "val_mean_log_loss": 0.548367771317904,
+        "val_mean_brier_score": 0.18227335018855653,
+        "val_mean_roc_auc": 0.7719859762667219
+      }
+    }
+  }
+}

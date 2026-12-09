@@ -1,0 +1,33 @@
+[2026-12-08T20:43:26Z] Protocol frozen at results\v2\final_benchmark\frozen_protocol.json
+[2026-12-08T20:43:27Z] Split manifest verified: S19 fixed test=62 students, F19 fixed test=76 students, zero cross-cohort overlap.
+[2026-12-08T20:43:27Z] --- Starting Seed 42 ---
+[2026-12-08T20:48:29Z] Completed Seed 42 primary experiments.
+[2026-12-08T20:48:29Z] --- Starting Seed 123 ---
+[2026-12-08T20:50:33Z] Completed Seed 123 primary experiments.
+[2026-12-08T20:50:33Z] --- Starting Seed 2026 ---
+[2026-12-08T20:52:29Z] Completed Seed 2026 primary experiments.
+[2026-12-08T20:52:29Z] --- Starting Seed 7 ---
+[2026-12-08T20:54:19Z] Completed Seed 7 primary experiments.
+[2026-12-08T20:54:19Z] --- Starting Seed 21 ---
+[2026-12-08T20:55:52Z] Completed Seed 21 primary experiments.
+[2026-12-08T20:55:52Z] --- Starting Seed 100 ---
+[2026-12-08T20:57:45Z] Completed Seed 100 primary experiments.
+[2026-12-08T20:57:45Z] --- Starting Seed 314 ---
+[2026-12-08T20:59:50Z] Completed Seed 314 primary experiments.
+[2026-12-08T20:59:50Z] --- Starting Seed 512 ---
+[2026-12-08T21:02:09Z] Completed Seed 512 primary experiments.
+[2026-12-08T21:02:09Z] --- Starting Seed 777 ---
+[2026-12-08T21:04:02Z] Completed Seed 777 primary experiments.
+[2026-12-08T21:04:02Z] --- Starting Seed 1024 ---
+[2026-12-08T21:05:55Z] Completed Seed 1024 primary experiments.
+[2026-12-08T21:06:09Z] Exported 650,960 primary prediction rows to test_predictions.csv
+[2026-12-08T21:06:10Z] Recalculation audit passed (max |log_loss_recalc - log_loss_orig| = 0.000e+00).
+[2026-12-08T21:09:02Z] Saved aggregated, within, cross, diagnostic length, and cold-start comparisons.
+[2026-12-08T21:14:28Z] Completed student-clustered paired bootstrap CIs, permutation tests, and Holm-Bonferroni corrections.
+[2026-12-08T21:14:32Z] Saved Model E explanatory ablation studies to ablation_results.csv.
+[2026-12-08T21:14:32Z] Training robustness models on S19 all_attempts (seed=42)...
+[2026-12-08T21:15:43Z] Training robustness models on F19 all_attempts (seed=42)...
+[2026-12-08T21:17:37Z] Saved first_attempts vs all_attempts robustness comparison.
+[2026-12-08T21:17:39Z] Saved comparable computational efficiency measurements to computational_cost.csv.
+[2026-12-08T21:17:48Z] Generated 12 figures at 300 DPI under results\v2\final_benchmark\figures.
+[2026-12-08T21:17:48Z] Phase 4 Final Held-Out Benchmark complete in 2062.03s.

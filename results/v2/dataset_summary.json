@@ -1,0 +1,464 @@
+{
+  "generated_at_utc": "2026-12-08T18:40:02+00:00",
+  "version": "AdaptiveCode V2",
+  "archives": {
+    "s19": {
+      "path": "data/raw/S19_All_Release_2_10_22.zip",
+      "sha256": "c0c21654766c05da4f1beb691ca152181e3b08679855dc70ea7cea01a500cec1"
+    },
+    "f19": {
+      "path": "data/raw/F19_Release_All_05_23_22.zip",
+      "sha256": "93d6ad75bf2a1f495fb341e12b25e21cb531348b95c53c69a1c92cb4b261db4c"
+    }
+  },
+  "cohorts": {
+    "s19": {
+      "archive_path": "data/raw/S19_All_Release_2_10_22.zip",
+      "generated_at_utc": "2026-12-08T18:39:10+00:00",
+      "cohort": "S19",
+      "maintable_member": "Data/MainTable.csv",
+      "total_maintable_events": 201570,
+      "event_type_counts": {
+        "Run.Program": 69627,
+        "Compile": 69627,
+        "Compile.Error": 62316
+      },
+      "run_program_events": 69627,
+      "student_count": 413,
+      "problem_count": 50,
+      "assignment_count": 5,
+      "assignment_problem_counts": {
+        "439": 10,
+        "487": 10,
+        "492": 10,
+        "494": 10,
+        "502": 10
+      },
+      "missing_values_in_run_program": {
+        "SubjectID": 0,
+        "ProblemID": 0,
+        "ServerTimestamp": 0,
+        "AssignmentID": 0,
+        "EventID": 0,
+        "Order": 0,
+        "Score": 0,
+        "IsEventOrderingConsistent": 0
+      },
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "full_score_attempts": 16490,
+      "partial_score_attempts": 23298,
+      "zero_score_attempts": 29839,
+      "all_attempts_correct_rate": 0.23683341232567826,
+      "first_attempts_count": 16179,
+      "first_attempts_correct_count": 6515,
+      "first_attempts_correct_rate": 0.40268248964707337,
+      "repeated_attempt_pairs": 9866,
+      "max_attempts_per_student_problem": 93,
+      "mean_attempts_per_student_problem": 4.303541628036343,
+      "median_attempts_per_student_problem": 2.0,
+      "metadata_properties": {
+        "Version": "6",
+        "IsEventOrderingConsistent": "TRUE",
+        "EventOrderScope": "Restricted",
+        "EventOrderScopeColumns": "SubjectID;AssignmentID;ProblemID",
+        "CodeStateRepresentation": "Table"
+      },
+      "timezone_values": [
+        "0",
+        "UTC"
+      ],
+      "timestamp_min": "2019-02-20 17:40:39+00:00",
+      "timestamp_max": "2019-05-06 03:58:44+00:00",
+      "unparseable_timestamps": 0,
+      "student_timestamp_ties": 673,
+      "student_problem_timestamp_ties": 673,
+      "student_problem_timestamp_order_ties": 0,
+      "order_timestamp_inversion_groups": 3,
+      "skill_annotations_found": false,
+      "skill_inspection_summary": {
+        "Data/CodeStates/CodeStates.csv": [
+          "CodeStateID",
+          "Code"
+        ],
+        "Data/DatasetMetadata.csv": [
+          "Property",
+          "Value"
+        ],
+        "Data/LinkTables/Subject.csv": [
+          "SubjectID",
+          "X-Grade"
+        ],
+        "Data/MainTable.csv": [
+          "Order",
+          "SubjectID",
+          "ToolInstances",
+          "ServerTimestamp",
+          "ServerTimezone",
+          "CourseID",
+          "CourseSectionID",
+          "AssignmentID",
+          "ProblemID",
+          "CodeStateID",
+          "IsEventOrderingConsistent",
+          "EventType",
+          "Score",
+          "Compile.Result",
+          "CompileMessageType",
+          "CompileMessageData",
+          "EventID",
+          "ParentEventID",
+          "SourceLocation"
+        ],
+        "early.csv": [
+          "SubjectID",
+          "AssignmentID",
+          "ProblemID",
+          "Attempts",
+          "CorrectEventually",
+          "Label"
+        ],
+        "late.csv": [
+          "SubjectID",
+          "AssignmentID",
+          "ProblemID",
+          "Attempts",
+          "CorrectEventually",
+          "Label"
+        ]
+      },
+      "limitations": [
+        "LIMITATION \u2014 ASSIGNMENT PROXY SKILLS ONLY: Verified problem-level programming concept (knowledge component) annotations are not present in the CodeWorkout archive. The 'skill' column uses assignment-level proxy groups (AssignmentGroup_<AssignmentID>) and MUST NOT be treated as verified conceptual topics. A separate manual mapping template is maintained at data/processed/codeworkout_problem_skill_template.csv.",
+        "LEAKAGE PREVENTION: Final grades (Subject.csv X-Grade) and future-derived labels/counts (early.csv / late.csv Attempts, CorrectEventually, Label) are strictly excluded from processed modeling inputs.",
+        "CHRONOLOGY NOTE: DatasetMetadata specifies EventOrderScope=Restricted (SubjectID;AssignmentID;ProblemID). ServerTimestamp is used for cross-problem ordering, with source_order and event_id breaking 673 same-second timestamp ties; 3 restricted groups showed minor order-vs-timestamp inversions.",
+        "PARTIAL SCORE BINARIZATION: 23298 Run.Program events had partial scores (0 < Score < 1.0) and were mapped to binary correct=0 under strict Score == 1.0."
+      ]
+    },
+    "f19": {
+      "archive_path": "data/raw/F19_Release_All_05_23_22.zip",
+      "generated_at_utc": "2026-12-08T18:40:00+00:00",
+      "cohort": "F19",
+      "maintable_member": "All/Data/MainTable.csv",
+      "total_maintable_events": 360176,
+      "event_type_counts": {
+        "Run.Program": 125578,
+        "Compile": 125578,
+        "Compile.Error": 109020
+      },
+      "run_program_events": 125578,
+      "student_count": 506,
+      "problem_count": 50,
+      "assignment_count": 5,
+      "assignment_problem_counts": {
+        "439": 10,
+        "487": 10,
+        "492": 10,
+        "494": 10,
+        "502": 10
+      },
+      "missing_values_in_run_program": {
+        "SubjectID": 0,
+        "ProblemID": 0,
+        "ServerTimestamp": 0,
+        "AssignmentID": 0,
+        "EventID": 0,
+        "Order": 0,
+        "Score": 0,
+        "IsEventOrderingConsistent": 0
+      },
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "full_score_attempts": 24680,
+      "partial_score_attempts": 46284,
+      "zero_score_attempts": 54614,
+      "all_attempts_correct_rate": 0.19653123954832852,
+      "first_attempts_count": 24032,
+      "first_attempts_correct_count": 8423,
+      "first_attempts_correct_rate": 0.35049101198402133,
+      "repeated_attempt_pairs": 15933,
+      "max_attempts_per_student_problem": 177,
+      "mean_attempts_per_student_problem": 5.225449400798935,
+      "median_attempts_per_student_problem": 3.0,
+      "metadata_properties": {
+        "Version": "6",
+        "IsEventOrderingConsistent": "TRUE",
+        "EventOrderScope": "Restricted",
+        "EventOrderScopeColumns": "SubjectID;AssignmentID;ProblemID",
+        "CodeStateRepresentation": "Table"
+      },
+      "timezone_values": [
+        "0"
+      ],
+      "timestamp_min": "2019-09-23 15:14:44+00:00",
+      "timestamp_max": "2019-12-05 04:58:50+00:00",
+      "unparseable_timestamps": 0,
+      "student_timestamp_ties": 2290,
+      "student_problem_timestamp_ties": 2290,
+      "student_problem_timestamp_order_ties": 0,
+      "order_timestamp_inversion_groups": 0,
+      "skill_annotations_found": false,
+      "skill_inspection_summary": {
+        "All/Data/CodeStates/CodeStates.csv": [
+          "CodeStateID",
+          "Code"
+        ],
+        "All/Data/DatasetMetadata.csv": [
+          "Property",
+          "Value"
+        ],
+        "All/Data/LinkTables/Subject.csv": [
+          "SubjectID",
+          "X-Grade"
+        ],
+        "All/Data/MainTable.csv": [
+          "SubjectID",
+          "ToolInstances",
+          "ServerTimestamp",
+          "ServerTimezone",
+          "CourseID",
+          "AssignmentID",
+          "ProblemID",
+          "CodeStateID",
+          "IsEventOrderingConsistent",
+          "EventType",
+          "Score",
+          "Compile.Result",
+          "CompileMessageType",
+          "CompileMessageData",
+          "EventID",
+          "Order",
+          "ParentEventID"
+        ],
+        "All/early.csv": [
+          "SubjectID",
+          "AssignmentID",
+          "ProblemID",
+          "Attempts",
+          "CorrectEventually",
+          "Label"
+        ],
+        "All/late.csv": [
+          "SubjectID",
+          "AssignmentID",
+          "ProblemID",
+          "Attempts",
+          "CorrectEventually",
+          "Label"
+        ]
+      },
+      "limitations": [
+        "LIMITATION \u2014 ASSIGNMENT PROXY SKILLS ONLY: Verified problem-level programming concept (knowledge component) annotations are not present in the CodeWorkout archive. The 'skill' column uses assignment-level proxy groups (AssignmentGroup_<AssignmentID>) and MUST NOT be treated as verified conceptual topics. A separate manual mapping template is maintained at data/processed/codeworkout_problem_skill_template.csv.",
+        "LEAKAGE PREVENTION: Final grades (Subject.csv X-Grade) and future-derived labels/counts (early.csv / late.csv Attempts, CorrectEventually, Label) are strictly excluded from processed modeling inputs.",
+        "CHRONOLOGY NOTE: DatasetMetadata specifies EventOrderScope=Restricted (SubjectID;AssignmentID;ProblemID). ServerTimestamp is used for cross-problem ordering, with source_order and event_id breaking 2290 same-second timestamp ties; 0 restricted groups showed minor order-vs-timestamp inversions.",
+        "PARTIAL SCORE BINARIZATION: 46284 Run.Program events had partial scores (0 < Score < 1.0) and were mapped to binary correct=0 under strict Score == 1.0."
+      ]
+    }
+  },
+  "processed_files": {
+    "s19_first_attempts": {
+      "path": "data/processed/codeworkout_s19_first_attempts.csv",
+      "rows": 16179,
+      "students": 413,
+      "correct_count": 6515,
+      "correct_rate": 0.40268248964707337,
+      "sha256": "f7dc52d14186ea8921ac8269a31ea39efc8174e26ac76d355796e4d967c52fe9"
+    },
+    "s19_all_attempts": {
+      "path": "data/processed/codeworkout_s19_all_attempts.csv",
+      "rows": 69627,
+      "students": 413,
+      "correct_count": 16490,
+      "correct_rate": 0.23683341232567826,
+      "sha256": "a65b938815e9709e8aae3be5d6b079cbb7b945e10efe59165864bc0028be7441"
+    },
+    "f19_first_attempts": {
+      "path": "data/processed/codeworkout_f19_first_attempts.csv",
+      "rows": 24032,
+      "students": 506,
+      "correct_count": 8423,
+      "correct_rate": 0.35049101198402133,
+      "sha256": "f6c1ad6812776388332e9e746d5b3783c177a79806c88aa63c33727f9dcd668f"
+    },
+    "f19_all_attempts": {
+      "path": "data/processed/codeworkout_f19_all_attempts.csv",
+      "rows": 125578,
+      "students": 506,
+      "correct_count": 24680,
+      "correct_rate": 0.19653123954832852,
+      "sha256": "b237f682d03c0d095bd88d62b98cbe36f116fad0bb7aaace8cf91104661c0fb4"
+    }
+  },
+  "compatibility": {
+    "student_overlap_raw": 0,
+    "student_overlap_namespaced": 0,
+    "s19_student_count": 413,
+    "f19_student_count": 506,
+    "problem_overlap_count": 50,
+    "s19_only_problems": [],
+    "f19_only_problems": [],
+    "problems_identical_set": true,
+    "assignment_overlap_count": 5,
+    "assignments_identical_set": true,
+    "problem_to_assignment_mapping_identical": true,
+    "score_distribution": {
+      "s19": {
+        "all_attempts": 69627,
+        "full_score": 16490,
+        "partial_score": 23298,
+        "zero_score": 29839,
+        "mean_original_score": 0.4216307362431241,
+        "std_original_score": 0.4281047435301455,
+        "all_attempts_correct_rate": 0.23683341232567826,
+        "first_attempts_count": 16179,
+        "first_attempts_correct_count": 6515,
+        "first_attempt_correct_rate": 0.40268248964707337
+      },
+      "f19": {
+        "all_attempts": 125578,
+        "full_score": 24680,
+        "partial_score": 46284,
+        "zero_score": 54614,
+        "mean_original_score": 0.3970965552748093,
+        "std_original_score": 0.4154686781506415,
+        "all_attempts_correct_rate": 0.19653123954832852,
+        "first_attempts_count": 24032,
+        "first_attempts_correct_count": 8423,
+        "first_attempt_correct_rate": 0.35049101198402133
+      }
+    },
+    "sequence_lengths": {
+      "s19_first_attempts": {
+        "total_sequences": 1708,
+        "min": 1,
+        "p25": 10.0,
+        "median": 10.0,
+        "p75": 10.0,
+        "max": 10,
+        "len_gt_4_count": 1632,
+        "len_gt_4_rate": 0.955503512880562
+      },
+      "s19_all_attempts": {
+        "total_sequences": 1708,
+        "min": 1,
+        "p25": 17.0,
+        "median": 31.0,
+        "p75": 52.0,
+        "max": 307,
+        "len_gt_4_count": 1689,
+        "len_gt_4_rate": 0.9888758782201406
+      },
+      "f19_first_attempts": {
+        "total_sequences": 2454,
+        "min": 1,
+        "p25": 10.0,
+        "median": 10.0,
+        "p75": 10.0,
+        "max": 10,
+        "len_gt_4_count": 2420,
+        "len_gt_4_rate": 0.9861450692746536
+      },
+      "f19_all_attempts": {
+        "total_sequences": 2454,
+        "min": 1,
+        "p25": 22.0,
+        "median": 40.0,
+        "p75": 67.0,
+        "max": 422,
+        "len_gt_4_count": 2445,
+        "len_gt_4_rate": 0.9963325183374083
+      }
+    },
+    "repeated_attempts": {
+      "s19": {
+        "unique_pairs": 16179,
+        "pairs_gt_1_attempt": 9866,
+        "repeated_pair_rate": 0.6098028308300883,
+        "mean_attempts_per_pair": 4.303541628036343,
+        "median_attempts_per_pair": 2.0,
+        "max_attempts_per_pair": 93
+      },
+      "f19": {
+        "unique_pairs": 24032,
+        "pairs_gt_1_attempt": 15933,
+        "repeated_pair_rate": 0.6629910119840213,
+        "mean_attempts_per_pair": 5.225449400798935,
+        "median_attempts_per_pair": 3.0,
+        "max_attempts_per_pair": 177
+      }
+    },
+    "chronology_and_missing": {
+      "s19_missing_required": {
+        "SubjectID": 0,
+        "ProblemID": 0,
+        "ServerTimestamp": 0,
+        "AssignmentID": 0,
+        "EventID": 0,
+        "Order": 0,
+        "Score": 0,
+        "IsEventOrderingConsistent": 0
+      },
+      "f19_missing_required": {
+        "SubjectID": 0,
+        "ProblemID": 0,
+        "ServerTimestamp": 0,
+        "AssignmentID": 0,
+        "EventID": 0,
+        "Order": 0,
+        "Score": 0,
+        "IsEventOrderingConsistent": 0
+      },
+      "s19_unparseable_ts": 0,
+      "f19_unparseable_ts": 0,
+      "s19_sp_timestamp_ties": 673,
+      "f19_sp_timestamp_ties": 2290,
+      "s19_order_ts_inversions": 3,
+      "f19_order_ts_inversions": 0,
+      "s19_time_span": [
+        "2019-02-20 17:40:39+00:00",
+        "2019-05-06 03:58:44+00:00"
+      ],
+      "f19_time_span": [
+        "2019-09-23 15:14:44+00:00",
+        "2019-12-05 04:58:50+00:00"
+      ]
+    },
+    "assignment_level_distribution_shift": {
+      "439": {
+        "s19_first_attempts": 3686,
+        "s19_first_attempt_rate": 0.39799240368963645,
+        "f19_first_attempts": 4936,
+        "f19_first_attempt_rate": 0.3401539708265802,
+        "f19_minus_s19": -0.05783843286305623
+      },
+      "487": {
+        "s19_first_attempts": 3173,
+        "s19_first_attempt_rate": 0.35455404979514654,
+        "f19_first_attempts": 4820,
+        "f19_first_attempt_rate": 0.2925311203319502,
+        "f19_minus_s19": -0.06202292946319632
+      },
+      "492": {
+        "s19_first_attempts": 3425,
+        "s19_first_attempt_rate": 0.41226277372262776,
+        "f19_first_attempts": 4810,
+        "f19_first_attempt_rate": 0.3182952182952183,
+        "f19_minus_s19": -0.09396755542740948
+      },
+      "494": {
+        "s19_first_attempts": 3035,
+        "s19_first_attempt_rate": 0.3703459637561779,
+        "f19_first_attempts": 4828,
+        "f19_first_attempt_rate": 0.34424192212096105,
+        "f19_minus_s19": -0.026104041635216846
+      },
+      "502": {
+        "s19_first_attempts": 2860,
+        "s19_first_attempt_rate": 0.48496503496503496,
+        "f19_first_attempts": 4638,
+        "f19_first_attempt_rate": 0.4616213885295386,
+        "f19_minus_s19": -0.023343646435496357
+      }
+    },
+    "content_equivalence_disclaimer": "IMPORTANT: Identical ProblemID and AssignmentID sets across S19 and F19 do NOT establish unchanged question text, test cases, or instructor grading policies, as problem prompt text and test suites are not included in the release archives."
+  }
+}

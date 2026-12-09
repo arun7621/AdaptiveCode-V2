@@ -1,0 +1,308 @@
+{
+  "generated_at_utc": "2026-12-08T20:43:26+00:00",
+  "primary_test_seed": 42,
+  "repeated_run_seeds": [
+    42,
+    123,
+    2026,
+    7,
+    21,
+    100,
+    314,
+    512,
+    777,
+    1024
+  ],
+  "historical_disclosures": {
+    "S19": "Historically evaluated in AdaptiveCode V1; preserved fixed seed-42 15% test partition for continuity.",
+    "F19": "Primary confirmatory cohort; fixed seed-42 15% test partition remained sealed prior to Phase 4."
+  },
+  "cohorts": {
+    "S19": {
+      "total_students": 413,
+      "source_dev_pool_students": 351,
+      "fixed_test_students": 62,
+      "fixed_test_student_ids": [
+        "S19_06d801cb636235b298c40029ad9921e7",
+        "S19_0ae12dc3676bc09a35fe6ed96926a6b5",
+        "S19_0bbeaf0242180c8abffb2b8dada5a9e4",
+        "S19_0bdf2c1f053650715e1f0c725d754b96",
+        "S19_1379719828be9ee6b08ca64edb818e2b",
+        "S19_138a14eaf4a8c188a6c41cafd9400a30",
+        "S19_17737832ac17be5216f187a82c20936e",
+        "S19_183f50a7700982a3ed18ff6d7a5777bf",
+        "S19_184264bf0c886f2ee3198ff54561c51d",
+        "S19_18d3284f148b6cb726b412b7059223ff",
+        "S19_1c7836dbabd12c458d20e3b35633733a",
+        "S19_1cd45c346398d2ee6a71296e1fa88796",
+        "S19_222d97000e1b90c1ed0f97e5cd9c203d",
+        "S19_24b7e056016caf9dd296647bf0d59905",
+        "S19_2e945b99f24f789d68d85ee332131c93",
+        "S19_3abb5691502cbd522511147519f8a487",
+        "S19_3e53ca3d4e69bc938071715257cc62b9",
+        "S19_40195594f1244e7ec627b1c6a5a35585",
+        "S19_4346ad94c2790cac390e684155a2ecba",
+        "S19_43a87a86ea9aee0255325e2865d6b503",
+        "S19_450ad5ed12c018f57a29c8f0ea7008ff",
+        "S19_51ef70624ca791283ec434a52da0d4e2",
+        "S19_56de534cf589f6d0ca09630db803ba00",
+        "S19_580274a213455c56684ab9f6e7a9995a",
+        "S19_58a64841d710f8f56ebebb6aeba57a98",
+        "S19_58fe2003170159fd68519b7f9840fdb2",
+        "S19_631fe0c7519b232b0a0f6b965af015a9",
+        "S19_63ea3fef646010a7255aec506626ea32",
+        "S19_64dc9a6c0360fbe40c49a20e4c0aaa6f",
+        "S19_66e8d052ec2230c66bd11ee6b5a0e3c8",
+        "S19_6de0f2761a44ff1e2ca60131058d8297",
+        "S19_71ffa17407d66e134442eebb32d330ec",
+        "S19_74249bfb363306265299ac4ec44d3cb6",
+        "S19_746206d63610c80c08bdf440226b462a",
+        "S19_79bb27cfac1ddee3267dcd929f6703ac",
+        "S19_7caf725460a122ea49d40b9e770f451b",
+        "S19_8ae7398026ed8f2172aefd6cbc856bc8",
+        "S19_8c19f571e251e61cb8dd3612f26d5ecf",
+        "S19_9a4b930f7a36153ca68fdf211c8836a7",
+        "S19_9e52112668804599bae71e241e4b4548",
+        "S19_9f3d342d38e036a9137ef3e270d9d79c",
+        "S19_a23f9327866d3bafd064964c9f0fcb6f",
+        "S19_a52fd55f42010405991a333187181f7e",
+        "S19_a64a1476544db9bd76a6d1f024a3a8c6",
+        "S19_a6ed9258d53b17bac9cfd263432af8fa",
+        "S19_a8578be2fe9a67d039ee7b4f18697286",
+        "S19_a95c40505b26d14572fa13eb4f2e7fe0",
+        "S19_acb797b40a9632e6a031b31100b37630",
+        "S19_b0e2ff951d07b244a06800304fb423f0",
+        "S19_b57532bada44706da665a55d2ce2011e",
+        "S19_b9e255d57bdc3d30828bfd835b86749c",
+        "S19_bc0573e9c47c22585365c4c8351b46b1",
+        "S19_bf13848f7f02f488b2e12e009a8b0df3",
+        "S19_bfa20d86a59044ef90a4609dde03985c",
+        "S19_bffa67e3385cb95c2bd8c0a76d82c150",
+        "S19_c5383525e91474a4e5d7dcfee92c054f",
+        "S19_caeed832ab664f42bc7ebe8a0ea0edc6",
+        "S19_dcf531edc9b229acfe0f4b87e1e278dd",
+        "S19_def14e8541708294d7558fdf2126ef27",
+        "S19_eebe038e47780c96e2762b5e2003cef7",
+        "S19_f416d0fbce436dde50730df3a12bba3b",
+        "S19_f417d05af72b37f956c906aea42d1511"
+      ],
+      "seed_42_train_count": 289,
+      "seed_42_val_count": 62,
+      "seed_dev_splits_summary": [
+        {
+          "seed": 42,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 123,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 2026,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 7,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 21,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 100,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 314,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 512,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 777,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        },
+        {
+          "seed": 1024,
+          "train_students": 289,
+          "val_students": 62,
+          "fixed_test_students": 62
+        }
+      ]
+    },
+    "F19": {
+      "total_students": 506,
+      "source_dev_pool_students": 430,
+      "fixed_test_students": 76,
+      "fixed_test_student_ids": [
+        "F19_014604ba54339d4b1266cf78e125053a5ac11dd861ef3cc0b4ed777ed0e2af0a",
+        "F19_04ed28ab2b2a010c686bf190a5f001dfdc7d9ec41859048d64d141b976f46d31",
+        "F19_091dc109aa58c7a670f4b61bc23df548fec73c05c7582dfb7c51f3a925d3618f",
+        "F19_092f648c8f4deefbd5a15a17825410afefdde05a559fea8c487245797e3f3b27",
+        "F19_0971feccb4757660518949d4320c4ef50975fc055f4083ae75dc9a362f5d8a46",
+        "F19_0973288c77f97c9245c444f90526bc6137bc40b48200197fd5bb6134f618f165",
+        "F19_0ad1e8e19521af38467ce62dbba5cf3531f17875bc11e7aa53e1b8584ca1bc4f",
+        "F19_0bbbf3e0b4f05fd3d09b737b923eaed3066fd9b00f5b6a037b3a6ab360dad66c",
+        "F19_11d2c55502f841ac3d2c5c9d23348319d368e166d76af06498da4c4bd5ef7e83",
+        "F19_1274deb6dd5637d775d619b4b2449b40dd2179007cb88f0e36b1ccf91f18dd6e",
+        "F19_138c4c9a5ae1f9ffc53e24e3083b2514b5d9aa6b12467d60b62c8929816e189f",
+        "F19_13b34a353ac9ea6554f0bfc998b55f394ed800dfc03b32dc37d311d2551a5749",
+        "F19_15e7a100916541060e16055751255f31e525b2bc2efcedc3081955d8aa18193b",
+        "F19_164d9a5499b7224c7fcbed2f0b76c8041bd544beb86187837dbc3837a78506ea",
+        "F19_166572dff8d5aedada06bc75f068301e14a3c203b9fd850bf4606292acd135f5",
+        "F19_19700138aba73d2a48b106fe7c2d72ed0b8f228906e7f41e266664a91b451a54",
+        "F19_1ff64286fcc902f2048b851d7b5ee3bbb7715d1802021574aaf5dfef71b68ae6",
+        "F19_2a8a36c089cd1496e33ac575235d75b159f8c3ee9aa282c2d6f360aa08cb6dd0",
+        "F19_321ceeadc24ba2a88fba401927295f3c972429fcf3873d45a5cd9134279987cb",
+        "F19_349cf265b30475874348c4e1b4520dc39d2668fe73f446cde11ed834aef06f6d",
+        "F19_3551a84cfdcf198093e6688149f7456eaa54bad8b74b878e984b0a7bf0859533",
+        "F19_3a1e59019ccaa8bc0f560a4042b1415d5fb7b0436c1f665d309b3f6cefea7d83",
+        "F19_3a6fe01402333cdf3412fc08782a0ac13adeddf1953ee1df98fb770a0c2ca9ca",
+        "F19_3d3ce5a7f0af95c6a2b8bb6e20cd9f348a8fc9ebf70c178f44f77d7fd97f3988",
+        "F19_4084d3cef1c2290e1892fc32ffc6a6aa14c4d3fcc067a67710b66e7ef3acef0d",
+        "F19_4433080be68eabdd338bda9c8c30bee3fc1f696b6212f13bcb77721e1d738c7a",
+        "F19_45c08529fc638c300feeb27a726d997626694ac3793087acc34e51f0a6e170e8",
+        "F19_47d6fa4dc8d5f007836a2fefd0f13ee0525a09ff49264081f042460c2d34939f",
+        "F19_4887493a4c162023900f9a757f005b44a190e6013e8cfe41fae1324ad26aff63",
+        "F19_4897b70947bf82f7a5a3e217001e6be4a9b8bd7cea9711ec56500afa9a02a515",
+        "F19_510dd42fcb5e39a40bf7110252cf9606a3a53c97cff32e2b5df43d5f8ad373fc",
+        "F19_53a6166821a8283bfffd1ba2d422ad4d81a71118145da6cba3f6134219ceaeb4",
+        "F19_568755496a2b5ecc57c97f1ae8c52203ab643081ca1b008a1d43e66edfc75eea",
+        "F19_59743abb508a8061e5064ce47120200c86a3885ce2baf4214adc7128cba65113",
+        "F19_5bf51d9d557047465e7df540ed0bba927d10ca876cb6dea1ca203b3578e22749",
+        "F19_5e8589d4cd67c4b88f84e378d72875ccd07de5c9e20cc666bbf217de9d3567b4",
+        "F19_60b6b4248d890504734beb13a2cc6574d9d4dc7bae94c84898d2a83ad80d68af",
+        "F19_60dc13afd9db46855db7cb4b46b2429c473ae61d93c867bb13914cc0ee137a78",
+        "F19_6b689d246c11ea35bf66a151aa4d7d83d1e1b11f9f3a3876c5d609048ea310f8",
+        "F19_6d7f68c6bb26c8342bf3a3e21bb30c4a24aa6ccd9d3319af32684e6641052dcd",
+        "F19_798001d1fa1a0831f5bca0b644c70c03a31b7491cb51bf0c872a470ba434c8de",
+        "F19_7c5b34dcc4ab16388cb8f7076fd575a78bf0eafe318b053da6af72fd244b8c24",
+        "F19_8c496c831c776415f7491e6de8457bb88c62eefeff270c8e0dbec39b78b9413d",
+        "F19_8e3904b8617f72128e381f7c47cffbfcce6e89ae1d265cef9d41361539b6d930",
+        "F19_8ef51b9a6ccf7c102010b64120f80a7e12e2c85e72d23bb6a5e7f17ea691093a",
+        "F19_91f4b01a80c26aa9a1fb14e48590dc76c949dc800166da4e8c7f86d5085b9a8c",
+        "F19_950ed53de307960251af3e387e595945da87494d2d2edf58b103f58f4ccfef78",
+        "F19_95944dae06f4e15b8e63e41064092bc51db9f568df5abcdb866112b0a58a759a",
+        "F19_97b90813f7f65e2bc5da97e487ad3fdccd2c535dde981f56eb9fa65df89f09e1",
+        "F19_9c1ee8df1c0a91f0259f13024069c7fd8d7601df3b4b305f358bd8ce161aedb2",
+        "F19_9c8737c4d7c6be323f9cca6d673c3b7bdc7c6ed14bf93f7028c4794a90dd2d2b",
+        "F19_9de214703fa773e7cec3011c821477e05e32c1c3d4eab44ec9b842eb71efab53",
+        "F19_9f9e98ca9eca96eb316a42c215c5d7391f7b544e2793176224f4fd0027fb9269",
+        "F19_a1355ec991906ace648901e6fc977691e092d5f5dfebc678289c2a68e731c8d5",
+        "F19_a3151bceaa87cb266eee2e026bb2770086f0767dc10aefbcd31cf526bf21ce24",
+        "F19_a35833a67176bfc8c1457633e2e41ffb5e4bf6aac7127377e8b9881caf1cf52e",
+        "F19_a4961676983a10f9ed67219d049b3165dcde4dd74aa3594f3e8fa2abcc32426d",
+        "F19_a50b5be5f4ff7ea94290013a66e36e6dea9aed76a2d5c4bef41e28b4ad4503ed",
+        "F19_a5cbc7664ddb2af6fbcdae5b4477be47e3b3ebdf327bd9626ee1a972eab6fb26",
+        "F19_a8fe4ea49ae559b638cbfe1199ef8800b747a66a58a1bc39cb10c8ed4508944a",
+        "F19_aef22050d9d0c9c04b31417e8d17415239847cd2b4f0b0010265a9a2261368eb",
+        "F19_c38594bec27d288cfe5bd031cde0cff4c46de188336f74ff3f79854c88c65b00",
+        "F19_cec0a384f41fb2446aff0043657c7e32479dd58e701084dde0bcc28f161aa2b1",
+        "F19_cef23c3f251969f778435219b38afa60f2e41b3927e82fa6d43de8c59f93f883",
+        "F19_d948777e9b3046b61a365c5cff2d3b1ad308bfb4d2ee0854558617ca8eeac395",
+        "F19_dea69a3afb734ba56e0465a463c3c6c5cd4c852cb165c1dd960ba91a4038a53d",
+        "F19_dea7966ebd885a67ecc64194d61d09fed744b8619a5c553ca40c79205e3362b3",
+        "F19_e2c64c308270b70f26817bd91b48a6dc114f46bf34566ce6d3ec38d8052cb1ec",
+        "F19_e8f1be077a6689592c2f7fa35d56f723b873d6600bbe49eb04908770d9e783c1",
+        "F19_ea47fdcc277117bd663900f36ab09bad41ea1af083ccbc63647b5838e1056ebc",
+        "F19_ebb4be3fcc3b29c9cabf0007dfe142b7cdbcb54fda0e9950b7018ce04c4d692d",
+        "F19_f0a761fb34823e9ac759ee98975c615eebf22a1745a01de4b26cdf5b1aab26af",
+        "F19_f116832a0eb31d3cc89a5c4bba301d1a5758438ee1f1bd382fee9277a1fe6284",
+        "F19_f443bbd96f97f46715406d27b026e030447ad9e96d55300a62dcdb54bf95a4f3",
+        "F19_f933272f6c291384b9d3d937a7fb4122ebf5a47fd9362ef3b8f6213f2b0660dc",
+        "F19_fa57bd66cb6354a6d8af1e7b47b28589e586bf1303a9080652bf2cfe6b9bbab4"
+      ],
+      "seed_42_train_count": 354,
+      "seed_42_val_count": 76,
+      "seed_dev_splits_summary": [
+        {
+          "seed": 42,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 123,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 2026,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 7,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 21,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 100,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 314,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 512,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 777,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        },
+        {
+          "seed": 1024,
+          "train_students": 354,
+          "val_students": 76,
+          "fixed_test_students": 76
+        }
+      ]
+    }
+  },
+  "cross_cohort_overlap": {
+    "student_id_overlap": 0,
+    "raw_student_id_overlap": 0,
+    "s19_total_students": 413,
+    "f19_total_students": 506
+  }
+}

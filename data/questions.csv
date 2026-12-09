@@ -1,0 +1,372 @@
+question_id,topic,difficulty,question_type,is_diagnostic,question_text,code_snippet,option_a,option_b,option_c,option_d,correct_option,explanation
+VDT_D01,Variables and Data Types,Easy,Conceptual,1,Which Java primitive data type is best suited to store a single 16-bit Unicode character?,,byte,char,short,String,B,"In Java, 'char' is a 16-bit unsigned primitive type designed to store a single UTF-16 Unicode character (from '\u0000' to '\uffff'). String is a reference class, not a primitive type."
+VDT_D02,Variables and Data Types,Medium,Code Output,1,What is the output of the following Java code snippet?,"int a = 7;
+double b = 2.0;
+System.out.println(a / b);",3,3.5,3.0,Compilation error,B,"Because 'b' is a double, Java promotes 'a' (int) to double before performing floating-point division, yielding 3.5."
+VDT_D03,Variables and Data Types,Hard,Code Output,1,What happens when the following Java code is compiled and executed?,"byte x = 127;
+x = (byte) (x + 2);
+System.out.println(x);",129,-127,-128,Runtime ArithmeticException,B,"Java's byte is an 8-bit signed two's complement integer (-128 to 127). Adding 2 to 127 gives int 129, and casting to byte wraps around: 127 -> -128 -> -127."
+VDT_P01,Variables and Data Types,Easy,Multiple Choice,0,Which of the following is NOT a Java primitive data type?,,boolean,float,String,long,C,"Java has 8 primitive types: byte, short, int, long, float, double, boolean, and char. String is a built-in reference type (class in java.lang)."
+VDT_P02,Variables and Data Types,Easy,Multiple Choice,0,What is the default value of an uninitialized instance variable of type 'boolean' in a Java class?,,true,false,null,0,B,"In Java, uninitialized boolean instance fields default to false. (Local variables, however, must be explicitly initialized before use.)"
+VDT_P03,Variables and Data Types,Easy,Multiple Choice,0,Which variable declaration is valid in Java?,,int 2count = 10;,int _count = 10;,int my-count = 10;,int class = 10;,B,"Java identifiers can start with a letter, underscore (_), or dollar sign ($), cannot start with a digit, cannot contain hyphens, and cannot be reserved keywords like 'class'."
+VDT_P04,Variables and Data Types,Easy,Conceptual,0,How many bytes of memory does an 'int' variable occupy in Java?,,2 bytes,4 bytes,8 bytes,Depends on the operating system,B,Java specifies fixed sizes for primitive types regardless of platform; an 'int' is always 4 bytes (32 bits).
+VDT_P05,Variables and Data Types,Easy,Code Output,0,What is printed by the following Java snippet?,"final int MAX = 50;
+System.out.println(MAX);",0,50,MAX,Compilation error,B,The 'final' keyword declares a constant whose value cannot be reassigned after initialization. Printing MAX outputs 50.
+VDT_P06,Variables and Data Types,Easy,Multiple Choice,0,Which suffix is required on a floating-point literal to assign it to a 'float' variable?,float pi = 3.14___;,d,f,l,No suffix is needed,B,Decimal literals default to 'double' in Java. Assigning a literal like 3.14 to a 'float' requires the 'f' or 'F' suffix (3.14f).
+VDT_P07,Variables and Data Types,Easy,Code Output,0,What is the output of this Java code?,"String name = ""Java"";
+int version = 21;
+System.out.println(name + version);",Java21,Java 21,Compilation error,116,A,"When '+' is used with a String and an int, Java converts the int to a String and concatenates them directly without spaces: ""Java21""."
+VDT_P08,Variables and Data Types,Medium,Code Output,0,What does the following Java code print?,"double d = 9.99;
+int n = (int) d;
+System.out.println(n);",10,9,9.99,Compilation error,B,"Explicit narrowing casting from double to int truncates the fractional part rather than rounding, so 9.99 becomes 9."
+VDT_P09,Variables and Data Types,Medium,Code Output,0,What is the output of the following code?,"char c = 'A';
+int code = c;
+System.out.println(code);",A,65,97,Compilation error,B,Assigning a char to an int performs implicit widening conversion to its Unicode/ASCII code point. 'A' has code point 65.
+VDT_P10,Variables and Data Types,Medium,Conceptual,0,Which conversion requires an explicit type cast in Java?,,int to long,float to double,long to int,byte to short,C,"Converting from a wider type (long, 64-bit) to a narrower type (int, 32-bit) risks data loss and requires an explicit cast."
+VDT_P11,Variables and Data Types,Medium,Code Output,0,What is the output when the following snippet runs?,"int x;
+System.out.println(x);",0,null,Garbage value,Compilation error,D,"Inside a method, local variables are not automatically initialized. Reading 'x' before assigning a value causes a compile-time error."
+VDT_P12,Variables and Data Types,Medium,Code Output,0,What is printed by the following code?,"int million = 1_000_000;
+System.out.println(million + 500);",1000500,1_000_500,Compilation error,1000000500,A,"Java allows underscores inside numeric literals for readability. The value of 1_000_000 is 1000000, so adding 500 prints 1000500."
+VDT_P13,Variables and Data Types,Medium,Multiple Choice,0,What is the valid range of a Java 'short' data type?,,-128 to 127,"-32,768 to 32,767","0 to 65,535","-2,147,483,648 to 2,147,483,647",B,"A Java 'short' is a 16-bit signed integer, covering -2^15 (-32,768) through 2^15 - 1 (32,767)."
+VDT_P14,Variables and Data Types,Medium,Code Output,0,What does this Java snippet output?,"var count = 12;
+var ratio = 2.5;
+System.out.println(count * ratio);",30,30.0,24,Compilation error,B,Java's 'var' infers 'count' as int and 'ratio' as double. Multiplying int by double yields double 30.0.
+VDT_P15,Variables and Data Types,Hard,Code Output,0,What happens when the following code is compiled?,"byte a = 10;
+byte b = 20;
+byte c = a + b;
+System.out.println(c);",Prints 30,Prints 0,Compilation error: possible lossy conversion from int to byte,Runtime ClassCastException,C,"In Java, arithmetic on byte or short operands promotes both operands to 'int'. Therefore 'a + b' has type int and cannot be assigned back to 'byte' without a cast."
+VDT_P16,Variables and Data Types,Hard,Code Output,0,What is the output of the following Java snippet?,"char ch = 'a';
+System.out.println(ch + 1);",b,98,a1,Compilation error,B,"In 'ch + 1', 'ch' ('a', code point 97) is promoted to int and added to 1, producing integer 98 rather than char 'b'."
+VDT_P17,Variables and Data Types,Hard,Conceptual,0,Why does '0.1 + 0.2 == 0.3' evaluate to false in Java using double variables?,,Java converts doubles to ints during equality checks,IEEE 754 binary floating-point cannot represent 0.1 and 0.2 exactly,The '==' operator cannot be used on primitive numbers,Double precision only supports 2 decimal places,B,"Binary floating-point numbers (IEEE 754) approximate base-10 fractions like 0.1 and 0.2, leaving tiny rounding differences so 0.1 + 0.2 equals 0.30000000000000004."
+VDT_P18,Variables and Data Types,Hard,Code Output,0,What is the output of this Java snippet?,"long big = 2147483647L;
+big = big + 1;
+System.out.println(big);",-2147483648,2147483648,Compilation error,OverflowException,B,"Because 'big' is a 64-bit long (max ~9.22e18), adding 1 to Integer.MAX_VALUE (2147483647) does not overflow; it prints 2147483648."
+VDT_P19,Variables and Data Types,Hard,Code Output,0,What does the following code print?,"Integer x = 100;
+Integer y = 100;
+System.out.println(x == y);",true,false,Compilation error,NullPointerException,A,"Java caches Integer wrapper objects for values from -128 to 127 (IntegerCache), so autoboxing 100 twice returns the same cached object reference."
+VDT_P20,Variables and Data Types,Hard,Conceptual,0,What is the key difference between a primitive type and a reference type variable in Java?,,Primitive variables store object addresses while reference variables store raw values,Primitive variables hold the actual value directly while reference variables hold a reference to an object in memory,Reference variables cannot be passed to methods,Primitive variables are always stored on the heap,B,"Primitive variables store the raw bit value directly, whereas reference variables store a reference (pointer/address) to an object instance on the heap (or null)."
+OPE_D01,Operators and Expressions,Easy,Code Output,1,What is the output of the following Java expression?,System.out.println(17 % 5);,3,2,3.4,0,B,The modulus operator '%' returns the remainder of integer division. 17 divided by 5 is 3 with a remainder of 2.
+OPE_D02,Operators and Expressions,Medium,Code Output,1,What is the output of the following Java code?,"int x = 5;
+int y = x++ + ++x;
+System.out.println(y);",10,11,12,13,C,x++ evaluates to 5 (then x becomes 6). ++x increments x to 7 and evaluates to 7. Therefore y = 5 + 7 = 12.
+OPE_D03,Operators and Expressions,Hard,Code Output,1,What is printed by the following Java snippet?,"int a = 0;
+boolean res = (a != 0) && (10 / a > 1);
+System.out.println(res);",true,false,ArithmeticException: / by zero,Compilation error,B,"The '&&' operator uses short-circuit evaluation. Because (a != 0) is false, Java does not evaluate (10 / a > 1), avoiding division by zero and printing false."
+OPE_P01,Operators and Expressions,Easy,Code Output,0,What is the result of the following Java code?,System.out.println(9 / 2);,4.5,4,5,1,B,"When both operands are integers, '/' performs integer division and discards the fractional remainder, resulting in 4."
+OPE_P02,Operators and Expressions,Easy,Code Output,0,What does this Java code print?,"int a = 10;
+a += 5;
+System.out.println(a);",5,10,15,50,C,"The compound assignment 'a += 5' is equivalent to 'a = a + 5', updating 'a' from 10 to 15."
+OPE_P03,Operators and Expressions,Easy,Multiple Choice,0,Which operator tests whether two primitive values are NOT equal in Java?,,<>,!=,!==,not=,B,Java uses '!=' for inequality comparison between primitives (and object references).
+OPE_P04,Operators and Expressions,Easy,Code Output,0,What is the output of the following expression?,System.out.println(2 + 3 * 4);,20,14,24,9,B,"Multiplication '*' has higher precedence than addition '+', so 3 * 4 (12) is evaluated first, then 2 + 12 = 14."
+OPE_P05,Operators and Expressions,Easy,Code Output,0,What does the following snippet print?,"boolean flag = true;
+System.out.println(!flag);",true,false,0,Compilation error,B,"The logical NOT operator '!' inverts a boolean value, turning true into false."
+OPE_P06,Operators and Expressions,Easy,Multiple Choice,0,Which logical operator returns true if AT LEAST ONE of two boolean expressions is true?,,&&,||,!,==,B,The logical OR operator '||' evaluates to true whenever either or both boolean operands are true.
+OPE_P07,Operators and Expressions,Easy,Code Output,0,What is printed by the following code?,"int n = 8;
+n--;
+System.out.println(n);",8,7,9,6,B,"The decrement operator 'n--' reduces the value of 'n' by 1, changing 8 to 7."
+OPE_P08,Operators and Expressions,Medium,Code Output,0,What is the output of this Java code?,"int a = 4;
+int b = a++;
+System.out.println(a + "" "" + b);",4 4,5 5,5 4,4 5,C,"Post-increment 'a++' assigns the current value of 'a' (4) to 'b' first, and then increments 'a' to 5."
+OPE_P09,Operators and Expressions,Medium,Code Output,0,What does the following Java code output?,"System.out.println(10 + 20 + ""Java"");",1020Java,30Java,Java30,Compilation error,B,"The '+' operator is left-associative. First 10 + 20 adds numerically to 30, then 30 + ""Java"" concatenates into ""30Java""."
+OPE_P10,Operators and Expressions,Medium,Code Output,0,What is the output of this snippet?,"System.out.println(""Java"" + 10 + 20);",Java30,Java1020,30Java,Compilation error,B,"Evaluating left-to-right, ""Java"" + 10 becomes the String ""Java10"", and ""Java10"" + 20 concatenates to ""Java1020""."
+OPE_P11,Operators and Expressions,Medium,Code Output,0,What is printed by the following code?,"int score = 72;
+String result = (score >= 60) ? ""Pass"" : ""Fail"";
+System.out.println(result);",true,Pass,Fail,72,B,"The ternary conditional operator '? :' evaluates (72 >= 60) as true and returns the first branch, ""Pass""."
+OPE_P12,Operators and Expressions,Medium,Code Output,0,What is the output of this expression?,"int x = 12;
+x *= 2 + 3;
+System.out.println(x);",27,60,24,17,B,Compound assignment evaluates the right-hand expression completely first: x *= (2 + 3) -> x = 12 * 5 = 60.
+OPE_P13,Operators and Expressions,Medium,Conceptual,0,Which operator has the highest precedence among the following in Java?,,=,&&,==,*,D,"Among these, multiplicative '*' has the highest precedence, followed by equality '==', logical AND '&&', and assignment '='."
+OPE_P14,Operators and Expressions,Medium,Code Output,0,What is printed by this Java code?,System.out.println(-14 % 4);,2,-2,3,-3,B,"In Java, the sign of the remainder from '%' matches the sign of the dividend (-14). Since -14 = (-3)*4 + (-2), the result is -2."
+OPE_P15,Operators and Expressions,Hard,Code Output,0,What is the output of the following code?,"int a = 5, b = 3;
+System.out.println(a & b);",true,1,7,15,B,"Bitwise AND '&' compares bits: 5 is 0101 and 3 is 0011. Only the lowest bit is 1 in both (0001), which equals 1."
+OPE_P16,Operators and Expressions,Hard,Code Output,0,What does the following snippet print?,"int x = 4;
+System.out.println(x << 2);",1,8,16,6,C,"Left shift 'x << 2' shifts the binary bits of 4 (0100) left by 2 positions to 10000, multiplying by 2^2 = 4 to give 16."
+OPE_P17,Operators and Expressions,Hard,Code Output,0,What is the output of this code?,"int x = 1;
+boolean b = (x > 5) & (++x > 1);
+System.out.println(x + "" "" + b);",1 false,2 false,2 true,1 true,B,"Single '&' on booleans is non-short-circuit logical AND: even though (x > 5) is false, Java still evaluates (++x > 1), incrementing x to 2 while b remains false."
+OPE_P18,Operators and Expressions,Hard,Code Output,0,What is the output of the following expression?,"boolean a = true, b = false, c = true;
+System.out.println(a || b && !c);",true,false,Compilation error,Depends on JVM,A,"'!' has highest precedence, then '&&', then '||'. Because 'a' is true, 'a || (b && !c)' evaluates to true."
+OPE_P19,Operators and Expressions,Hard,Code Output,0,What does the following Java code print?,"String s1 = new String(""hi"");
+String s2 = new String(""hi"");
+System.out.println((s1 == s2) + "" "" + s1.equals(s2));",true true,false true,true false,false false,B,"'==' compares object references (two distinct 'new String' objects, so false), whereas '.equals()' compares character contents (true)."
+OPE_P20,Operators and Expressions,Hard,Conceptual,0,"Why does 'byte b = 5; b += 2;' compile without a cast, while 'b = b + 2;' does not?",,Compound assignment operators automatically perform an implicit narrowing cast,The '+=' operator only works on integer literals,The '+' operator returns a double,Java treats 'b += 2' as a bitwise shift,A,"By the Java Language Specification, 'E1 += E2' is equivalent to 'E1 = (T)((E1) + (E2))', where T is the type of E1, so an implicit cast is inserted."
+CND_D01,Conditional Statements,Easy,Code Output,1,What is the output of the following Java code?,"int temp = 25;
+if (temp > 30) {
+    System.out.println(""Hot"");
+} else {
+    System.out.println(""Mild"");
+}",Hot,Mild,HotMild,Nothing is printed,B,"Since 25 > 30 is false, the 'if' block is skipped and the 'else' block executes, printing ""Mild""."
+CND_D02,Conditional Statements,Medium,Code Output,1,What does the following switch statement print?,"int day = 2;
+switch (day) {
+    case 1: System.out.print(""Mon "");
+    case 2: System.out.print(""Tue "");
+    case 3: System.out.print(""Wed ""); break;
+    default: System.out.print(""Other"");
+}",Tue ,Tue Wed ,Tue Wed Other,Mon Tue Wed ,B,"Control jumps to case 2 and prints ""Tue "". Without a break statement, execution falls through into case 3, printing ""Wed "", and then stops at break."
+CND_D03,Conditional Statements,Hard,Code Output,1,What is the output of this dangling-else Java code?,"int x = 5, y = 10;
+if (x > 10)
+    if (y > 5)
+        System.out.println(""A"");
+else
+    System.out.println(""B"");",A,B,Nothing is printed,Compilation error,C,"In Java, an 'else' always binds to the nearest unmatched 'if' ('if (y > 5)'), regardless of indentation. Since 'x > 10' is false, neither inner 'if' nor its 'else' executes."
+CND_P01,Conditional Statements,Easy,Multiple Choice,0,What type of expression must be placed inside the parentheses of a Java 'if (...)' condition?,,int,boolean,String,Any non-zero value,B,"Unlike C/C++, Java strictly requires the condition in an 'if' statement to evaluate to a boolean (true or false)."
+CND_P02,Conditional Statements,Easy,Code Output,0,What is printed by this Java code?,"int marks = 85;
+if (marks >= 90) {
+    System.out.println(""A"");
+} else if (marks >= 80) {
+    System.out.println(""B"");
+} else {
+    System.out.println(""C"");
+}",A,B,C,B C,B,"85 >= 90 is false, so Java checks 85 >= 80, which is true, printing ""B"" and skipping the remaining else branch."
+CND_P03,Conditional Statements,Easy,Conceptual,0,What is the purpose of the 'default' branch in a traditional Java switch statement?,,It runs before every case,It executes when none of the case values match,It forces the program to exit,It is mandatory in every switch block,B,The optional 'default' branch acts as a fallback and executes if the switch expression does not match any case label.
+CND_P04,Conditional Statements,Easy,Code Output,0,What is the output of this code?,"int num = 6;
+if (num % 2 == 0) {
+    System.out.println(""Even"");
+}",Even,Odd,0,Nothing is printed,A,"6 % 2 equals 0, so the condition is true and ""Even"" is printed."
+CND_P05,Conditional Statements,Easy,Multiple Choice,0,Which statement prevents fall-through between cases in a standard switch block?,,continue,stop,break,skip,C,The 'break' statement terminates the enclosing switch block so execution does not fall through into subsequent cases.
+CND_P06,Conditional Statements,Easy,Code Output,0,What is printed by the following snippet?,"boolean isMember = false;
+if (!isMember) {
+    System.out.println(""Guest"");
+}",Guest,Member,Nothing is printed,Compilation error,A,"Since isMember is false, !isMember evaluates to true, so ""Guest"" is printed."
+CND_P07,Conditional Statements,Easy,Multiple Choice,0,Which primitive type CANNOT be used directly in a Java switch expression?,,int,char,double,byte,C,"Java switch supports byte, short, char, int (and their wrappers), String, and enums, but NOT floating-point types like float or double, nor boolean or long."
+CND_P08,Conditional Statements,Medium,Code Output,0,What is the output of this nested if statement?,"int age = 20;
+boolean hasId = true;
+if (age >= 18) {
+    if (hasId) {
+        System.out.println(""Allowed"");
+    } else {
+        System.out.println(""Need ID"");
+    }
+} else {
+    System.out.println(""Too young"");
+}",Allowed,Need ID,Too young,Allowed Need ID,A,"Both age >= 18 and hasId are true, so the inner 'if' branch runs and prints ""Allowed""."
+CND_P09,Conditional Statements,Medium,Code Output,0,What is printed by the following code?,"int x = 10;
+if (x > 5) {
+    System.out.print(""One "");
+}
+if (x > 8) {
+    System.out.print(""Two"");
+}",One ,Two,One Two,Nothing is printed,C,"These are two independent 'if' statements (not else-if). Since 10 > 5 and 10 > 8 are both true, both execute: ""One Two""."
+CND_P10,Conditional Statements,Medium,Code Output,0,What is the output of this code?,"String grade = ""B"";
+switch (grade) {
+    case ""A"": System.out.println(""90+""); break;
+    case ""B"": System.out.println(""80-89""); break;
+    default: System.out.println(""Below 80"");
+}",90+,80-89,Below 80,Compilation error: String not allowed in switch,B,"Java supports String in switch statements (since Java 7). Case ""B"" matches and prints ""80-89"", then breaks."
+CND_P11,Conditional Statements,Medium,Code Output,0,What happens when the following code runs?,"boolean b = false;
+if (b = true) {
+    System.out.println(""Yes"");
+} else {
+    System.out.println(""No"");
+}",Prints No,Prints Yes,Compilation error,Nothing is printed,B,"'b = true' is an assignment, not '=='. It assigns true to b and evaluates to the boolean value true, so ""Yes"" is printed."
+CND_P12,Conditional Statements,Medium,Code Output,0,What does the following switch expression (Java 14+) print?,"int code = 3;
+String msg = switch (code) {
+    case 1, 2 -> ""Low"";
+    case 3, 4 -> ""Medium"";
+    default -> ""High"";
+};
+System.out.println(msg);",Low,Medium,High,MediumHigh,B,"Arrow labels ('->') in modern Java switch expressions do not fall through. Case 3 matches ""Medium""."
+CND_P13,Conditional Statements,Medium,Conceptual,0,"When using an 'if - else if - else' chain to classify numeric ranges, why does the order of conditions matter?",,Java evaluates the last else-if first,The first matching condition executes and skips all subsequent branches,All true branches execute in parallel,Order does not matter in any range check,B,"Because Java takes the first true branch in an if/else-if ladder and skips the rest, broader conditions placed too early can shadow more specific conditions."
+CND_P14,Conditional Statements,Medium,Code Output,0,What is printed by the following snippet?,"int n = 15;
+if (n % 3 == 0 && n % 5 == 0) {
+    System.out.println(""FizzBuzz"");
+} else if (n % 3 == 0) {
+    System.out.println(""Fizz"");
+}",Fizz,Buzz,FizzBuzz,Nothing is printed,C,"15 is divisible by both 3 and 5, so the first condition is true and ""FizzBuzz"" is printed."
+CND_P15,Conditional Statements,Hard,Code Output,0,What is the output of the following code?,"int x = 3;
+if (x > 5)
+    System.out.println(""First"");
+    System.out.println(""Second"");",First,Second,First and Second,Nothing is printed,B,"Without curly braces, only the immediately following statement belongs to the 'if'. 'System.out.println(""Second"");' executes unconditionally."
+CND_P16,Conditional Statements,Hard,Code Output,0,What happens when this Java code is compiled?,"int x = 5;
+final int y = 5;
+switch (x) {
+    case 5: System.out.println(""Five""); break;
+    case y: System.out.println(""Y""); break;
+}",Prints Five,Prints Five then Y,Compilation error: duplicate case label,Runtime IllegalStateException,C,"Because 'y' is a compile-time constant ('final int y = 5'), both 'case 5' and 'case y' evaluate to 5, causing a duplicate case label compilation error."
+CND_P17,Conditional Statements,Hard,Code Output,0,What is the output of the following code?,"String s = null;
+if (s != null && s.length() > 0) {
+    System.out.println(""Non-empty"");
+} else {
+    System.out.println(""Empty or null"");
+}",Non-empty,Empty or null,NullPointerException,Compilation error,B,"Short-circuit '&&' sees 's != null' is false and does not invoke 's.length()', preventing a NullPointerException and entering the else branch."
+CND_P18,Conditional Statements,Hard,Code Output,0,What does the following nested ternary expression output?,"int n = 0;
+String sign = (n > 0) ? ""Pos"" : (n < 0) ? ""Neg"" : ""Zero"";
+System.out.println(sign);",Pos,Neg,Zero,Compilation error,C,"(0 > 0) is false, so the outer ternary evaluates '(0 < 0) ? ""Neg"" : ""Zero""', which is also false and yields ""Zero""."
+CND_P19,Conditional Statements,Hard,Code Output,0,What is the output of this code?,"int a = 1, b = 2;
+if (a == 1) {
+    if (b == 3) System.out.print(""X"");
+} else {
+    System.out.print(""Y"");
+}
+System.out.print(""Z"");",XZ,YZ,Z,Y,C,"a == 1 is true, so we enter the outer if. Inside, b == 3 is false, so ""X"" is skipped. The outer else is also skipped, and ""Z"" prints."
+CND_P20,Conditional Statements,Hard,Conceptual,0,"In a Java switch statement, what happens if 'x' matches none of the cases and there is a 'default' block placed BEFORE 'case 1' without a break?","int x = 9;
+switch (x) {
+    default: System.out.print(""D"");
+    case 1: System.out.print(""1""); break;
+}",Compilation error because default must be last,Prints D1,Prints D,Prints nothing,B,"'default' can appear anywhere in a switch block. When x = 9 matches no case, it jumps to default, prints ""D"", and falls through to case 1, printing ""1""."
+LOP_D01,Loops,Easy,Code Output,1,"How many times does the following 'for' loop print ""Hi""?","for (int i = 0; i < 4; i++) {
+    System.out.println(""Hi"");
+}",3,4,5,0,B,"The loop runs for i = 0, 1, 2, and 3, stopping when i reaches 4. That is 4 iterations."
+LOP_D02,Loops,Medium,Code Output,1,What is the output of the following Java loop?,"int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    sum += i;
+}
+System.out.println(sum);",15,12,3,10,B,The 'continue' statement skips adding 3. The sum adds 1 + 2 + 4 + 5 = 12.
+LOP_D03,Loops,Hard,Code Output,1,What is printed by the following nested loop?,"int count = 0;
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++) {
+        count++;
+    }
+}
+System.out.println(count);",3,6,9,4,B,"When i=1, inner loop runs 1 time; when i=2, 2 times; when i=3, 3 times. Total count = 1 + 2 + 3 = 6."
+LOP_P01,Loops,Easy,Conceptual,0,Which Java loop guarantees that its body will execute AT LEAST ONCE even if the condition is initially false?,,for loop,while loop,do-while loop,enhanced for-each loop,C,"A 'do-while' loop checks its condition after executing the loop body, guaranteeing at least one execution."
+LOP_P02,Loops,Easy,Code Output,0,What does the following while loop print?,"int i = 1;
+while (i <= 3) {
+    System.out.print(i + "" "");
+    i++;
+}",1 2 ,1 2 3 ,0 1 2 3 ,1 2 3 4 ,B,"i starts at 1 and increments after printing while i <= 3, printing 1, 2, and 3."
+LOP_P03,Loops,Easy,Multiple Choice,0,Which keyword immediately exits the innermost loop?,,continue,break,skip,next,B,'break' terminates the innermost enclosing loop (or switch) immediately.
+LOP_P04,Loops,Easy,Code Output,0,What is the output of this code?,"int x = 5;
+do {
+    System.out.println(x);
+} while (x < 3);",Nothing is printed,5,3,Infinite loop,B,"The do-while body executes first and prints 5, then tests (5 < 3), which is false, so the loop ends."
+LOP_P05,Loops,Easy,Code Output,0,What does this for loop print?,"for (int i = 10; i > 0; i -= 4) {
+    System.out.print(i + "" "");
+}",10 6 2 ,10 6 2 -2 ,10 8 6 4 2 ,6 2 ,A,"i starts at 10, decreases by 4 each step: 10, 6, 2. Next is -2, which fails (i > 0)."
+LOP_P06,Loops,Easy,Conceptual,0,What causes an infinite 'while' loop?,,Using a counter variable named i,A loop condition that never becomes false and has no break/return,Placing a break statement inside the loop,Initializing the loop variable before the loop,B,"If the controlling condition always remains true and no exit statement (like break or return) runs, the loop repeats indefinitely."
+LOP_P07,Loops,Easy,Code Output,0,What is the output of the following code?,"int total = 1;
+for (int i = 1; i <= 4; i++) {
+    total *= i;
+}
+System.out.println(total);",10,24,16,4,B,This computes 4 factorial: 1 * 1 * 2 * 3 * 4 = 24.
+LOP_P08,Loops,Medium,Code Output,0,What does this Java loop output?,"for (int i = 0; i < 6; i++) {
+    if (i == 3) break;
+    System.out.print(i + "" "");
+}",0 1 2 ,0 1 2 3 ,0 1 2 4 5 ,0 1 2 3 4 5 ,A,"The loop prints 0, 1, 2. When i reaches 3, 'break' exits the loop before printing 3."
+LOP_P09,Loops,Medium,Code Output,0,What is printed by the following snippet?,"int i = 0;
+while (i < 5) {
+    i += 2;
+    System.out.print(i + "" "");
+}",0 2 4 ,2 4 ,2 4 6 ,0 2 4 6 ,C,"i=0 (<5) -> becomes 2, prints 2. i=2 (<5) -> becomes 4, prints 4. i=4 (<5) -> becomes 6, prints 6. Then 6 < 5 is false."
+LOP_P10,Loops,Medium,Code Output,0,What is the output of this code?,"int n = 1234;
+int count = 0;
+while (n > 0) {
+    n /= 10;
+    count++;
+}
+System.out.println(count);",3,4,10,1234,B,"Dividing 1234 by 10 repeatedly gives 123, 12, 1, 0—counting the 4 digits of 1234."
+LOP_P11,Loops,Medium,Code Output,0,What does the following code print?,"for (int i = 0; i < 3; i++);
+{
+    System.out.println(""Done"");
+}",Prints Done 3 times,Prints Done 1 time,Nothing is printed,Compilation error,B,"Notice the semicolon right after 'for (int i = 0; i < 3; i++);'! That creates an empty loop body running 3 times, followed by a regular block printing ""Done"" once."
+LOP_P12,Loops,Medium,Code Output,0,What is printed by the following code?,"int a = 1, b = 10;
+while (a < b) {
+    a += 2;
+    b -= 1;
+}
+System.out.println(a + "" "" + b);",5 8,7 7,9 6,6 7,B,"Step 1: a=3, b=9. Step 2: a=5, b=8. Step 3: a=7, b=7. Now a < b (7 < 7) is false, so it prints ""7 7""."
+LOP_P13,Loops,Medium,Conceptual,0,Which statement best describes the difference between 'break' and 'continue' inside a loop?,,'break' skips the current iteration; 'continue' exits the loop,'break' exits the loop completely; 'continue' skips to the next iteration,Both exit the entire program,'continue' only works in switch statements,B,"'break' terminates the loop altogether, whereas 'continue' skips the rest of the current iteration and proceeds to the next loop check/update."
+LOP_P14,Loops,Medium,Code Output,0,What is the output of this code?,"String s = ""cat"";
+for (int i = s.length() - 1; i >= 0; i--) {
+    System.out.print(s.charAt(i));
+}",cat,tac,ca,StringIndexOutOfBoundsException,B,"i iterates from index 2 ('t') down to 0 ('c'), printing the string in reverse: ""tac""."
+LOP_P15,Loops,Hard,Code Output,0,What is printed by this labeled break example?,"outer: for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 3; j++) {
+        if (j == 2) break outer;
+        System.out.print(i + """" + j + "" "");
+    }
+}",11 ,11 21 31 ,11 12 21 22 31 32 ,Compilation error,A,"On i=1, j=1 prints ""11 "". Then j=2 triggers 'break outer;', which terminates the outer loop completely."
+LOP_P16,Loops,Hard,Code Output,0,What is the output of this code?,"int x = 0;
+for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) {
+        if (i == j) continue;
+        x++;
+    }
+}
+System.out.println(x);",4,12,16,6,B,"The 4x4 nested loops have 16 pairs (i, j). The 4 diagonal pairs where i == j are skipped by continue, leaving 16 - 4 = 12."
+LOP_P17,Loops,Hard,Code Output,0,What happens when the following code runs?,"int i = 0;
+while (i < 3) {
+    if (i == 1) continue;
+    System.out.print(i + "" "");
+    i++;
+}",Prints 0 2 ,Prints 0 1 2 ,Prints 0 and enters an infinite loop,Compilation error,C,"At i=0, it prints 0 and increments i to 1. At i=1, 'continue' jumps straight back to 'while (i < 3)' WITHOUT executing 'i++', causing an infinite loop."
+LOP_P18,Loops,Hard,Code Output,0,What is printed by the following loop with multiple loop variables?,"int res = 0;
+for (int i = 1, j = 5; i < j; i++, j--) {
+    res += i * j;
+}
+System.out.println(res);",13,5,19,Compilation error,A,"Iteration 1: i=1, j=5 (1<5) -> res = 5. Iteration 2: i=2, j=4 (2<4) -> res = 5 + 8 = 13. Next: i=3, j=3 (3<3 false), loop stops."
+LOP_P19,Loops,Hard,Code Output,0,What does the following code print?,"int n = 1;
+for (int i = 0; i < 4; i++) {
+    n = n * 2;
+}
+System.out.println(n);",8,16,32,6,B,n doubles 4 times: 1 -> 2 -> 4 -> 8 -> 16 (2^4 = 16).
+LOP_P20,Loops,Hard,Code Output,0,What is the output of this code?,"int i = 0;
+for (System.out.print(""A""); i < 2; System.out.print(""C"")) {
+    System.out.print(""B"");
+    i++;
+}",ABCBC,ABCBCC,ACBCBC,Compilation error,A,"Initialization prints ""A"" once. Iter 1 (0<2): body prints ""B"", i=1, update prints ""C"". Iter 2 (1<2): body prints ""B"", i=2, update prints ""C"". Check 2<2 fails. Output: ""ABCBC""."
+ARR_D01,Arrays,Easy,Code Output,1,What is the output of the following Java code?,"int[] nums = {10, 20, 30, 40};
+System.out.println(nums[2]);",10,20,30,40,C,"Java arrays are 0-indexed: index 0 is 10, index 1 is 20, and index 2 is 30."
+ARR_D02,Arrays,Medium,Code Output,1,What happens when the following code runs?,"int[] arr = new int[3];
+System.out.println(arr[3]);",Prints 0,Prints 3,ArrayIndexOutOfBoundsException at runtime,Compilation error,C,"An array of length 3 has valid indices 0, 1, and 2. Accessing index 3 throws ArrayIndexOutOfBoundsException at runtime."
+ARR_D03,Arrays,Hard,Code Output,1,What does the following Java code print?,"int[] a = {1, 2, 3};
+int[] b = a;
+b[1] = 99;
+System.out.println(a[1]);",2,99,1,Compilation error,B,"Arrays are reference types in Java. 'b = a' copies the reference, so 'a' and 'b' point to the same array in memory. Modifying b[1] changes a[1] to 99."
+ARR_P01,Arrays,Easy,Multiple Choice,0,How do you get the number of elements in a Java array named 'scores'?,,scores.length(),scores.length,scores.size(),len(scores),B,"In Java, arrays have a public final field 'length' (without parentheses), unlike String.length()."
+ARR_P02,Arrays,Easy,Code Output,0,What is the default value of each element in 'int[] arr = new int[4];'?,"int[] arr = new int[4];
+System.out.println(arr[0]);",null,0,-1,Undefined,B,"Numeric primitive arrays (int, long, etc.) are automatically zero-initialized in Java."
+ARR_P03,Arrays,Easy,Multiple Choice,0,Which syntax correctly declares and allocates an array of 5 doubles?,,double arr = new double[5];,double[] arr = new double[5];,double[5] arr = new double[];,array<double> arr = new array(5);,B,"In Java, 'double[] arr = new double[5];' declares an array reference and allocates space for 5 doubles."
+ARR_P04,Arrays,Easy,Code Output,0,What is the output of this code?,"String[] colors = {""Red"", ""Green"", ""Blue""};
+System.out.println(colors.length);",2,3,4,Compilation error,B,"The array contains 3 String elements, so colors.length evaluates to 3."
+ARR_P05,Arrays,Easy,Code Output,0,What does the following enhanced for-loop print?,"int[] vals = {2, 4, 6};
+int sum = 0;
+for (int v : vals) {
+    sum += v;
+}
+System.out.println(sum);",6,12,3,24,B,"The for-each loop visits each element (2, 4, 6) in turn, summing them to 12."
+ARR_P06,Arrays,Easy,Conceptual,0,Can the length of a standard Java array be changed after it is created?,,"Yes, by assigning a new value to arr.length","No, Java arrays have a fixed length once allocated","Yes, using arr.append()",Only for String arrays,B,"Standard Java arrays have fixed size once instantiated. To grow or shrink dynamically, a new array must be allocated or ArrayList should be used."
+ARR_P07,Arrays,Easy,Code Output,0,What is the index of the LAST element in an array of length 'n'?,,n,n - 1,n + 1,1,B,"Because indices start at 0, an array of length n spans indices 0 through n - 1."
+ARR_P08,Arrays,Medium,Code Output,0,What is the output of this code?,"int[] arr = {5, 1, 9, 3};
+int max = arr[0];
+for (int i = 1; i < arr.length; i++) {
+    if (arr[i] > max) max = arr[i];
+}
+System.out.println(max);",5,9,1,3,B,"The loop scans the array and updates 'max' whenever a larger element is found, returning 9."
+ARR_P09,Arrays,Medium,Code Output,0,What is printed by the following 2D array snippet?,"int[][] matrix = {{1, 2}, {3, 4, 5}};
+System.out.println(matrix[1][2]);",2,4,5,ArrayIndexOutOfBoundsException,C,"matrix[1] refers to the second row {3, 4, 5}, and index 2 of that row is 5."
+ARR_P10,Arrays,Medium,Code Output,0,What is the output of this code?,"String[] words = new String[2];
+System.out.println(words[0]);","""""",null,0,NullPointerException,B,Elements of an object reference array (like String[]) default to 'null' upon allocation.
+ARR_P11,Arrays,Medium,Code Output,0,What does the following code print?,"int[] nums = {1, 2, 3};
+for (int x : nums) {
+    x = x * 10;
+}
+System.out.println(nums[0]);",10,1,0,Compilation error,B,"In an enhanced for-each loop, 'x' is a local copy of each primitive element. Reassigning 'x' does not modify the original array."
+ARR_P12,Arrays,Medium,Multiple Choice,0,"Which utility method from java.util.Arrays returns a readable string representation of a 1D array like '[1, 2, 3]'?",,Arrays.print(arr),Arrays.toString(arr),arr.toString(),Arrays.format(arr),B,"Calling arr.toString() prints a class-and-hash string like '[I@15db9742', whereas Arrays.toString(arr) formats the array contents cleanly."
+ARR_P13,Arrays,Medium,Code Output,0,What is the output of this code?,"int[] a = {4, 2, 7, 1};
+java.util.Arrays.sort(a);
+System.out.println(a[0] + "" "" + a[3]);",4 1,1 7,7 1,1 4,B,"Arrays.sort(a) sorts the array in ascending order in place: {1, 2, 4, 7}. Thus a[0] is 1 and a[3] is 7."
+ARR_P14,Arrays,Medium,Code Output,0,What is printed by this code?,"int[][] grid = new int[3][4];
+System.out.println(grid.length + "" "" + grid[0].length);",4 3,3 4,12 4,3 12,B,"In a 2D array 'new int[3][4]', 'grid.length' is the number of rows (3) and 'grid[0].length' is the number of columns in row 0 (4)."
+ARR_P15,Arrays,Hard,Code Output,0,What is the output of this code comparing two arrays?,"int[] a = {1, 2, 3};
+int[] b = {1, 2, 3};
+System.out.println((a == b) + "" "" + java.util.Arrays.equals(a, b));",true true,false true,true false,false false,B,"'a == b' checks reference equality (two separate arrays, so false), while 'Arrays.equals(a, b)' compares element values (true)."
+ARR_P16,Arrays,Hard,Code Output,0,What is printed by the following method and array interaction?,"static void update(int[] arr) {
+    arr[0] = 50;
+    arr = new int[]{99, 100};
+}
+// main:
+int[] x = {1, 2};
+update(x);
+System.out.println(x[0]);",1,50,99,100,B,"Java passes object references by value. 'arr[0] = 50' mutates the caller's array. Reassigning 'arr = new int[]{...}' only changes the local parameter, leaving 'x[0]' as 50."
+ARR_P17,Arrays,Hard,Code Output,0,What is the output of this jagged 2D array snippet?,"int[][] jagged = new int[2][];
+jagged[0] = new int[]{10, 20};
+jagged[1] = new int[]{30};
+System.out.println(jagged[0].length + jagged[1].length);",2,3,4,NullPointerException,B,"Java supports jagged arrays where rows have different lengths. Row 0 has length 2 and row 1 has length 1, summing to 3."
+ARR_P18,Arrays,Hard,Code Output,0,What does the following code print?,"int[] a = {10, 20, 30, 40};
+int idx = 1;
+System.out.println(a[idx++] + a[++idx]);",50,60,40,70,B,Left operand a[idx++] accesses a[1] (20) and increments idx to 2. Right operand a[++idx] increments idx to 3 and accesses a[3] (40). Sum = 20 + 40 = 60.
+ARR_P19,Arrays,Hard,Code Output,0,What happens when the following code runs?,"int[][] m = new int[2][];
+System.out.println(m[0].length);",Prints 0,NullPointerException,ArrayIndexOutOfBoundsException,Compilation error,B,Allocating 'new int[2][]' creates an array of 2 null row references. Accessing 'm[0].length' dereferences null and throws NullPointerException.
+ARR_P20,Arrays,Hard,Conceptual,0,"Before calling 'Arrays.binarySearch(arr, key)' in Java, what precondition MUST hold for the result to be reliable?",,All elements must be positive integers,The array must be sorted in ascending order,The array length must be a power of 2,The array must contain no duplicate elements,B,"Binary search requires the array to be sorted (ascending by natural order, or matching the supplied Comparator); otherwise the returned index is undefined."

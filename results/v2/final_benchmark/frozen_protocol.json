@@ -1,0 +1,339 @@
+{
+  "frozen_at_utc": "2026-12-08T20:43:26+00:00",
+  "project_id": "BT0932",
+  "phase": "V2 Phase 4 Final Held-Out Multi-Cohort Benchmark",
+  "protocol_status": "FROZEN_PRE_TEST_EVALUATION",
+  "dataset_checksums_sha256": {
+    "data/processed/codeworkout_s19_first_attempts.csv": "f7dc52d14186ea8921ac8269a31ea39efc8174e26ac76d355796e4d967c52fe9",
+    "data/processed/codeworkout_f19_first_attempts.csv": "f6c1ad6812776388332e9e746d5b3783c177a79806c88aa63c33727f9dcd668f",
+    "data/processed/codeworkout_s19_all_attempts.csv": "a65b938815e9709e8aae3be5d6b079cbb7b945e10efe59165864bc0028be7441",
+    "data/processed/codeworkout_f19_all_attempts.csv": "b237f682d03c0d095bd88d62b98cbe36f116fad0bb7aaace8cf91104661c0fb4"
+  },
+  "dataset_granularity_disclosure": "All CodeWorkout datasets map ProblemID to AssignmentGroup_<ID> proxy skills. No verified problem-level programming concept annotations exist in S19 or F19.",
+  "historical_disclosure": {
+    "spring_2019_v1_prior_use": true,
+    "spring_2019_note": "AdaptiveCode V1 previously evaluated Spring 2019 data. Therefore S19 cannot be described as historically untouched across the entire research project.",
+    "fall_2019_confirmatory_status": "Fall 2019 (seed-42 15% test partition, 76 students) remained sealed during all Phase 2 and Phase 3 development/tuning and serves as the principal confirmatory cohort."
+  },
+  "models": {
+    "model_a": "Model A: Standard BKT",
+    "model_b": "Model B: Diagnostic-Updated Standard BKT",
+    "model_c": "Model C: Proposed Diagnostic-Initialized BKT",
+    "model_d": "Model D: Population-Informed Diagnostic BKT (Candidate)",
+    "model_e": "Model E: Reliability-Weighted Diagnostic BKT (Candidate)",
+    "model_f": "Model F: Performance Factors Analysis (PFA)",
+    "model_g": "Model G: Deep Knowledge Tracing (DKT)",
+    "model_h": "Model H: Self-Attentive Knowledge Tracing (SAKT)"
+  },
+  "model_roles": {
+    "primary_enhanced_candidate": "model_e",
+    "primary_equally_informed_comparator": "model_b",
+    "established_comparative_baselines": [
+      "model_f",
+      "model_g",
+      "model_h"
+    ],
+    "auxiliary_bkt_variants": [
+      "model_a",
+      "model_c",
+      "model_d"
+    ]
+  },
+  "hyperparameter_search_spaces": {
+    "model_d_kappa": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "model_e_kappa": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "model_e_weight": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "model_f_c_reg": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "model_g_dkt": [
+      {
+        "embed_dim": 16,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 16,
+        "hidden_dim": 32,
+        "dropout": 0.2,
+        "lr": 0.003,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 32,
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 32,
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.003,
+        "batch_size": 64
+      }
+    ],
+    "model_h_sakt": [
+      {
+        "embed_dim": 32,
+        "num_heads": 2,
+        "dropout": 0.1,
+        "max_seq_len": 50,
+        "lr": 0.001,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 32,
+        "num_heads": 4,
+        "dropout": 0.2,
+        "max_seq_len": 50,
+        "lr": 0.001,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 64,
+        "num_heads": 4,
+        "dropout": 0.2,
+        "max_seq_len": 50,
+        "lr": 0.001,
+        "batch_size": 32
+      },
+      {
+        "embed_dim": 64,
+        "num_heads": 2,
+        "dropout": 0.1,
+        "max_seq_len": 100,
+        "lr": 0.001,
+        "batch_size": 64
+      }
+    ]
+  },
+  "selected_source_dev_configurations": {
+    "S19": {
+      "dataset_path": "data/processed/codeworkout_s19_first_attempts.csv",
+      "dataset_sha256": "f7dc52d14186ea8921ac8269a31ea39efc8174e26ac76d355796e4d967c52fe9",
+      "train_students": 289,
+      "val_students": 62,
+      "sealed_test_students_untouched": 62,
+      "bkt_params": {
+        "p_l0": 0.2379406344231507,
+        "p_t": 0.047197494401276484,
+        "p_g": 0.17827160881678952,
+        "p_s": 0.21403341058020853
+      },
+      "bkt_fit_info": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "fallback_triggered": false,
+        "fallback_reason": null,
+        "train_log_loss_default": 0.6161580024026034,
+        "train_log_loss_fitted": 0.5779830717533477,
+        "selected_params_source": "fitted_on_train",
+        "val_log_loss_default": 0.6060411989774384,
+        "val_log_loss_fitted": 0.5716532704235066
+      },
+      "model_d_kappa": 1.0,
+      "model_e_kappa": 2.0,
+      "model_e_weight": 0.5,
+      "model_f_pfa": {
+        "c_reg": 0.01
+      },
+      "model_g_dkt": {
+        "embed_dim": 16,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "lr": 0.001,
+        "batch_size": 32,
+        "max_epochs": 50,
+        "patience": 5,
+        "best_epoch": 8
+      },
+      "model_h_sakt": {
+        "embed_dim": 64,
+        "num_heads": 2,
+        "dropout": 0.1,
+        "max_seq_len": 100,
+        "lr": 0.001,
+        "batch_size": 64,
+        "max_epochs": 50,
+        "patience": 5,
+        "best_epoch": 4
+      }
+    },
+    "F19": {
+      "dataset_path": "data/processed/codeworkout_f19_first_attempts.csv",
+      "dataset_sha256": "f6c1ad6812776388332e9e746d5b3783c177a79806c88aa63c33727f9dcd668f",
+      "train_students": 354,
+      "val_students": 76,
+      "sealed_test_students_untouched": 76,
+      "bkt_params": {
+        "p_l0": 0.18626169776085033,
+        "p_t": 0.03955540304104939,
+        "p_g": 0.14963149516120663,
+        "p_s": 0.21982074723957534
+      },
+      "bkt_fit_info": {
+        "optimizer_success": true,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "fallback_triggered": false,
+        "fallback_reason": null,
+        "train_log_loss_default": 0.596791249914361,
+        "train_log_loss_fitted": 0.54323271057214,
+        "selected_params_source": "fitted_on_train",
+        "val_log_loss_default": 0.5989341187995458,
+        "val_log_loss_fitted": 0.5471771753864161
+      },
+      "model_d_kappa": 1.0,
+      "model_e_kappa": 4.0,
+      "model_e_weight": 0.25,
+      "model_f_pfa": {
+        "c_reg": 0.01
+      },
+      "model_g_dkt": {
+        "embed_dim": 32,
+        "hidden_dim": 64,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "batch_size": 32,
+        "max_epochs": 50,
+        "patience": 5,
+        "best_epoch": 17
+      },
+      "model_h_sakt": {
+        "embed_dim": 64,
+        "num_heads": 2,
+        "dropout": 0.1,
+        "max_seq_len": 100,
+        "lr": 0.001,
+        "batch_size": 64,
+        "max_epochs": 50,
+        "patience": 5,
+        "best_epoch": 10
+      }
+    }
+  },
+  "split_protocol": {
+    "primary_test_partition_seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "fixed_held_out_across_repeated_runs": true,
+    "repeated_run_seeds": [
+      42,
+      123,
+      2026,
+      7,
+      21,
+      100,
+      314,
+      512,
+      777,
+      1024
+    ],
+    "repeated_run_variance_mechanism": "Held-out test students remain fixed (`seed=42` 15% partition). Repeated seeds vary source-development resampling within the remaining 85% pool (`seed != 42`) and neural initialization / minibatch ordering (`set_reproducible_seed(seed)`)."
+  },
+  "evaluation_protocols": {
+    "sequence_scope": "student_skill",
+    "diagnostic_lengths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "horizons": {
+      "common_horizon": {
+        "eval_start_index": 4
+      },
+      "immediate_post_diag": {
+        "eval_start_index": "N"
+      }
+    },
+    "cold_start_windows": [
+      "first_1",
+      "first_3",
+      "first_5",
+      "full_horizon"
+    ],
+    "exclusion_criteria": "Sequences with total length <= eval_start_index are excluded cleanly across all models simultaneously."
+  },
+  "primary_and_secondary_metrics": {
+    "primary_endpoint": "log_loss",
+    "secondary_metrics": [
+      "brier_score",
+      "roc_auc",
+      "accuracy",
+      "precision",
+      "recall",
+      "f1_score",
+      "ece",
+      "mce"
+    ],
+    "ece_bins": 10,
+    "probability_clip_eps": 1e-12
+  },
+  "statistical_hypothesis": {
+    "comparison": "Model E vs Model B",
+    "difference_definition": "Loss(Model E) - Loss(Model B) (negative favors Model E)",
+    "principal_confirmatory_setting": "Experiment B (Fall 2019 within-cohort), first_attempts, N=3, immediate_post_diag",
+    "secondary_analyses": "Experiments A, C, D; N=1,2,4; common_horizon; cold-start windows; all_attempts robustness",
+    "bootstrap_method": "Student-clustered paired bootstrap (averaging repeated runs per student/target before resampling unique students)",
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 42,
+    "permutation_resamples": 10000,
+    "multiple_comparison_correction": "Holm-Bonferroni step-down within predefined test families",
+    "estimands": [
+      "interaction_weighted",
+      "student_weighted"
+    ]
+  },
+  "software_environment": {
+    "python": "3.12.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "pytorch": "2.15.0+cpu",
+    "device": "cpu",
+    "cuda_available": false,
+    "cpu_count": 12
+  },
+  "source_code_sha256": {
+    "models/bkt.py": "51528a22fb32169052a24196a9a095f4ba73fd82eb171fc4ffb15fdc5f73a31a",
+    "models/diagnostic.py": "c8477eda9783a916cfddeb6c62829b2f90b234e1f6422d57355c9712c10dbd5c",
+    "models/enhanced_diagnostic.py": "ccae1d71a12d5257582d9b5367e9cfca93eb1a57b3d24cfe85853eccb5eed2d4",
+    "models/pfa.py": "086cde260d1ec787540fd812e16df1fa58455e843d6c6b1f113bec089b90788e",
+    "models/dkt.py": "68b92344965a9ed1c2592da55d6c261f6e806cc7bf1732f7b311f08be6f4bd95",
+    "models/sakt.py": "b5a68684b4455f077c7ad0d68aa0b31bc8294c395f968bcf8187c58792356bdf",
+    "models/sequence_data.py": "6de55ef4673339c52e64a8d669ccc925365229062dd90f503772620ad59fc3ee",
+    "research/evaluate.py": "61d701df2da845616fca0523e33d722a9331bde9e48c9b2132a183a50ebd4e37",
+    "research/metrics.py": "e8d320870a73e8a5cf62ecbe63d45437b0535beeaac263d91bc8eb2a40eaae4b",
+    "research/v2_statistical_analysis.py": "55129d3d47cdd4f8b6583e294159f88a0e58cc7de9b5092b81dfddba0488804b",
+    "research/v2_ablation.py": "be7ce121a6568135a6c0e3e1a3a1ce084f42ea484ddd59f9b921121ad91b6fa6",
+    "research/v2_final_benchmark.py": "9db58215618297b68b4512138f82747e30a3da18ce41197156c27bb4def2a686"
+  }
+}

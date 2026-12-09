@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-08T20:43:27+00:00",
+  "s19_first_attempts": {
+    "rows": 16179,
+    "students": 413,
+    "positive_rate": 0.40268248964707337,
+    "sha256": "f7dc52d14186ea8921ac8269a31ea39efc8174e26ac76d355796e4d967c52fe9"
+  },
+  "f19_first_attempts": {
+    "rows": 24032,
+    "students": 506,
+    "positive_rate": 0.35049101198402133,
+    "sha256": "f6c1ad6812776388332e9e746d5b3783c177a79806c88aa63c33727f9dcd668f"
+  },
+  "s19_all_attempts": {
+    "rows": 69627,
+    "students": 413,
+    "positive_rate": 0.23683341232567826,
+    "sha256": "a65b938815e9709e8aae3be5d6b079cbb7b945e10efe59165864bc0028be7441"
+  },
+  "f19_all_attempts": {
+    "rows": 125578,
+    "students": 506,
+    "positive_rate": 0.19653123954832852,
+    "sha256": "b237f682d03c0d095bd88d62b98cbe36f116fad0bb7aaace8cf91104661c0fb4"
+  },
+  "combined_first_attempts": 40211,
+  "combined_all_attempts": 195205,
+  "combined_unique_cohort_students": 919
+}

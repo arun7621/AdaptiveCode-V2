@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local SQLite databases & runtime backups
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak*
+database/*.db*
+
+# Secrets & environment
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Non-redistributable raw / student-level CodeWorkout datasets
+data/raw/
+data/processed/codeworkout_*.csv
+
+# Oversized files & neural checkpoints excluded from public deployment
+results/**/test_predictions.csv
+results/**/model_checkpoints/
+*.pt
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
